@@ -25,21 +25,28 @@ API Doc: https://developers.mercadolivre.com.br/pt_br/consulta-de-usuarios
 | LAST_UPDATE     | Date of the last update to this record through Lambda executions.               | None      |
 
 ### MELI_ADVERTISING_MASTER
-Possui as contas Adivetiser dos clientes cadastrados em **MELI_MASTER**.
+Contains the advertiser accounts of clients registered in **MELI_MASTER**, only if PADS, BADS, or DSP is set to True.   
+It is populated by the **MeliGetAdsAccounts** Lambda.   
+API BADS: https://api.mercadolibre.com/advertising/advertisers?product_id=BADS  
+API PADS: https://api.mercadolibre.com/advertising/advertisers?product_id=PADS  
+API DSP: https://api.mercadolibre.com/advertising/advertisers?product_id=DISPLAY    
+API BADS DOCS: https://developers.mercadolivre.com.br/pt_br/ads-brand-ads    
+API PADS DOCS: https://developers.mercadolivre.com.br/pt_br/product-ads-leitura    
+API DSP DPCS: https://developers.mercadolivre.com.br/pt_br/display-ads
 
+| Column Name     | Description                                                      | API Field        |
+|-----------------|------------------------------------------------------------------|------------------|
+| ID              | Internal Podean ID.                                              | None             |
+| MELI_MASTER_ID  | Client ID in **MELI_MASTER**.                                    | None             |
+| PRODUCT_ID      | Type of advertising product: 'BADS', 'PADS', or 'DSP'.           | None             |
+| ADVERTISER_ID   | Advertising account ID.                                          | advertiser_id    |
+| SITE_ID         | Marketplace code, depends on the country.                        | site_id          |
+| ADVERTISER_NAME | Advertising account name.                                        | advertiser_name  |
+| ACCOUNT_NAME    | Store name.                                                      | account_name     |
+| ACTIVE          | True = active; False = inactive.                                 | None             |
+| CREATION_DATE   | Date when the record was created.                                | None             |
+| LAST_UPDATE     | Date of the last update to this record through Lambda executions.| None             |
 
-| Column Name      | Description| API Field |
-|------------------|------------|-----------|
-| ID               | Internal Podean ID |
-| MELI_MASTER_ID   | Id do Cliente em **MELI_MASTER** |
-| PRODUCT_ID       | 'BADS', 'PADS', 'DSP' |
-| ADVERTISER_ID    |            |
-| SITE_ID          |            |
-| ADVERTISER_NAME  |            |
-| ACCOUNT_NAME     |            |
-| ACTIVE           |            |
-| CREATION_DATE    |            |
-| LAST_UPDATE      |            |
 
 ### MELI_ITEMS
 Cadastro dos itens em anuncios
