@@ -9,27 +9,30 @@ API Doc: https://developers.mercadolivre.com.br/pt_br/consulta-de-usuarios
 | Column Name     | Description                                                                     | API Field |
 |-----------------|---------------------------------------------------------------------------------|-----------|
 | ID              | Internal Podean ID.                                                             | None      |
-| ACCOUNT         | Account name, **retrieved from the API**.                                       | nickname  |
-| DB              | Database name, **defined by Podean**                                            | None      |
-| MARKETPLACE_ID  | Marketplace country, **defined by Podean**.                                     | None      |
-| MARKETPLACE     | Marketplace code, depends on the country, **retrieved from the API**.           | site_id   |
-| MTYPE           | VC or SC, **defined by Podean**.                                                | None      |
-| MELI_ID         | MELI identifier, **retrieved from the API**.                                    | id        |
-| ACTIVE          | True = active; False = inactive, **defined by Podean**.                         | None      |
-| PADS            | True = has it; False = doesn’t have it, **defined by Podean**.                  | None      |
-| BADS            | True = has it; False = doesn’t have it, **defined by Podean**.                  | None      |
-| DSP             | True = has it; False = doesn’t have it, **defined by Podean**.                  | None      |
+| ACCOUNT         | Account name.                                                                   | nickname  |
+| DB              | Database name                                                                   | None      |
+| MARKETPLACE_ID  | Marketplace country.                                                            | None      |
+| MARKETPLACE     | Marketplace code, depends on the country.                                       | site_id   |
+| MTYPE           | VC(1p) or SC(3p).                                                               | None      |
+| MELI_ID         | MELI identifier.                                                                | id        |
+| ACTIVE          | True = active; False = inactive.                                                | None      |
+| PADS            | True = has it; False = doesn’t have it.                                         | None      |
+| BADS            | True = has it; False = doesn’t have it.                                         | None      |
+| DSP             | True = has it; False = doesn’t have it.                                         | None      |
 | ACCESS_TOKEN    | Token generated to perform API calls, valid for 6 hours.                        | None      |
 | REFRESH_TOKEN   | Token used to obtain a new access token, valid until the next one is generated. | None      |
 | CREATION_DATE   | Date when the record was created.                                               | None      |
 | LAST_UPDATE     | Date of the last update to this record through Lambda executions.               | None      |
 
 ### MELI_ADVERTISING_MASTER
-| Column Name      | Description|
-|------------------|------------|
-| ID               | Advertiser id interno da Podean         |
-| MELI_MASTER_ID   |            |
-| PRODUCT_ID       | 'BADS', 'PADS', 'DSP' (ou o que a API retornar) |
+Possui as contas Adivetiser dos clientes cadastrados em **MELI_MASTER**.
+
+
+| Column Name      | Description| API Field |
+|------------------|------------|-----------|
+| ID               | Internal Podean ID |
+| MELI_MASTER_ID   | Id do Cliente em **MELI_MASTER** |
+| PRODUCT_ID       | 'BADS', 'PADS', 'DSP' |
 | ADVERTISER_ID    |            |
 | SITE_ID          |            |
 | ADVERTISER_NAME  |            |
