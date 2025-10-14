@@ -1,4 +1,4 @@
-## Tabelas
+## Tables
 ### MELI_MASTER
 This table contains all Mercado Libre clients.  
 It is populated by the **MeliNewClient** Lambda.    
