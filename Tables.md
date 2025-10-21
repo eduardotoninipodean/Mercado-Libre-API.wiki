@@ -51,7 +51,7 @@ API DSP DOCS: https://developers.mercadolivre.com.br/pt_br/display-ads
 
 ### MELI_ITEMS
 Registration of items in listings.    
-It is populated by the **MeliGetItems** Lambda.   
+It is populated by the **MeliGetItems** Lambda.     
 API Call:   
 `https://api.mercadolibre.com/items?ids=<item id 1, item id 2>&attributes=site_id,id,title,seller_id,category_id,price,status,pictures,attributes,family_id,user_product_id,inventory_id,initial_quantity,available_quantity,sold_quantity,date_created,last_updated,shipping.logistic_type`    
 API DOC: https://developers.mercadolivre.com.br/pt_br/itens-e-buscas
@@ -102,6 +102,7 @@ API DOC: https://developers.mercadolivre.com.br/pt_br/gerenciamento-de-vendas
 | CREATED_AT      | Timestamp when the record was inserted into the Data Warehouse              | None                 |
 | UPDATED_AT      | Timestamp when the record was last updated in the Data Warehouse            | None                 |
 
+
 ### FACT_ORDER_ITEMS
 Contains the items of the sales orders.     
 It is populated by the **MeliGetOrders** Lambda.
@@ -121,3 +122,139 @@ API DOC: https://developers.mercadolivre.com.br/pt_br/gerenciamento-de-vendas
 | CURRENCY_ID       | Currency used in the order (e.g. BRL, USD)                                  | order_items.currency_id                 |
 | CREATED_AT        | Timestamp when the record was inserted into the Data Warehouse              | None                                    |
 | UPDATED_AT        | Timestamp when the record was last updated in the Data Warehouse            | None                                    |
+
+
+### MELI_PADS_CAMPAIGNS
+Contains product campaigns (PADS).      
+It is populated by the **MeliGetAdsCampaignProducts** Lambda.
+API Call: `https://api.mercadolibre.com/advertising/MLB/advertisers/<ADVERTISER_ID>/product_ads/campaigns/search?limit=5&offset=0&date_from=2025-08-01&date_to=2025-10-21`
+API Doc: https://developers.mercadolivre.com.br/pt_br/product-ads-leitura
+
+| Column Name               | Description                                                                                   | API Field                     |
+|---------------------------|-----------------------------------------------------------------------------------------------|--------------------------------|
+| CAMPAIGN_ID               | Unique identifier of the campaign                                                             | id                             |
+| ADVERTISER_ID             | Identifier of the advertiser who owns the campaign                                            | advertiser_id                  |
+| SITE_ID                   | Country/region code where the campaign was created (e.g. MLB)                                 | From request context/URL       |
+| NAME                      | Campaign name                                                                                 | name                           |
+| STATUS                    | Current campaign status (e.g. active, paused, archived)                                       | status                         |
+| LAST_UPDATED              | Date of the last update to the campaign                                                       | last_updated                   |
+| DATE_CREATED              | Date when the campaign was created                                                            | date_created                   |
+| STRATEGY                  | Bidding strategy used in the campaign (e.g. INCREASE, PROFITABILITY)                          | strategy                       |
+| ACOS_TARGET               | Target Advertising Cost of Sales (ACOS) for the campaign                                      | acos_target                    |
+| ACOS_TOP_SEARCH_TARGET    | Target ACOS for ads placed in top search positions                                            | acos_top_search_target         |
+| CHANNEL                   | Advertising channel type                                                                      | channel                        |
+| SALESFORCE_EVENT_ID       | ID referencing an associated Salesforce marketing event                                       | salesforce_event_id            |
+| BUDGET                    | Total campaign budget                                                                         | budget                         |
+| AUTOMATIC_BUDGET          | Indicates if the campaign budget is automatically adjusted                                    | automatic_budget               |
+| CREATION_DATE             | Timestamp when the record was inserted into the Data Warehouse                                | None                           |
+| LAST_UPDATE               | Timestamp of the last update in the Data Warehouse                                            | None                           |
+
+### MELI_PADS_METRICS_DAILY
+Possui as metricas diarias das campanhas da tabela MELI_PADS_CAMPAIGNS.
+It is populated by the **MeliGetAdsCampaignProductsMetrics** Lambda.
+API Call: `https://api.mercadolibre.com/advertising/MLB/advertisers/<ADVERTISER_ID>/product_ads/campaigns/search?limit=5&offset=0&date_from=2025-08-01&date_to=2025-10-21&&metrics=clicks,prints,ctr,cost,cpc,acos,organic_units_quantity,organic_units_amount,organic_items_quantity,direct_items_quantity,indirect_items_quantity,advertising_items_quantity,cvr,roas,sov,direct_units_quantity,indirect_units_quantity,units_quantity,direct_amount,indirect_amount,total_amount,impression_share,top_impression_share,lost_impression_share_by_budget,lost_impression_share_by_ad_rank,acos_benchmark`
+API Doc: https://developers.mercadolivre.com.br/pt_br/product-ads-leitura
+
+
+| Column Name                     | Description                                                                                     | API Field                                   |
+|---------------------------------|-------------------------------------------------------------------------------------------------|---------------------------------------------|
+| DATE                            | Date of the metric record (daily granularity)                                                   | date                                        |
+| SITE_ID                         | Country/region code (e.g. MLB)                                                                  | From request context/URL                    |
+| ADVERTISER_ID                   | Identifier of the advertiser                                                                    | advertiser_id                               |
+| CAMPAIGN_ID                     | Identifier of the campaign                                                                      | campaign_id                                 |
+| CLICKS                          | Number of ad clicks                                                                             | clicks                                      |
+| PRINTS                          | Number of impressions (times the ad was shown)                                                  | prints                                      |
+| CTR                             | Click-through rate (clicks ÷ prints)                                                            | ctr                                         |
+| COST                            | Total advertising cost                                                                          | cost                                        |
+| CPC                             | Average cost per click (cost ÷ clicks)                                                          | cpc                                         |
+| ACOS                            | Advertising cost of sales (cost ÷ total attributed sales)                                       | acos                                        |
+| ORGANIC_UNITS_QUANTITY          | Number of organic units sold (not from ads)                                                     | organic_units_quantity                      |
+| ORGANIC_UNITS_AMOUNT            | Total amount from organic sales                                                                 | organic_units_amount                        |
+| ORGANIC_ITEMS_QUANTITY          | Number of unique organic items sold                                                             | organic_items_quantity                      |
+| DIRECT_ITEMS_QUANTITY           | Number of unique items sold directly from ads                                                   | direct_items_quantity                       |
+| INDIRECT_ITEMS_QUANTITY         | Number of unique items sold indirectly from ads                                                 | indirect_items_quantity                     |
+| ADVERTISING_ITEMS_QUANTITY      | Total number of unique items attributed to advertising                                          | advertising_items_quantity                  |
+| CVR                             | Conversion rate (orders ÷ clicks)                                                               | cvr                                         |
+| ROAS                            | Return on ad spend (revenue ÷ cost)                                                             | roas                                        |
+| SOV                             | Share of voice (visibility compared to competitors)                                             | sov                                         |
+| DIRECT_UNITS_QUANTITY           | Number of units sold directly from ads                                                          | direct_units_quantity                       |
+| INDIRECT_UNITS_QUANTITY         | Number of units sold indirectly from ads                                                        | indirect_units_quantity                     |
+| UNITS_QUANTITY                  | Total units sold (direct + indirect + organic)                                                  | units_quantity                              |
+| DIRECT_AMOUNT                   | Revenue from direct ad conversions                                                              | direct_amount                               |
+| INDIRECT_AMOUNT                 | Revenue from indirect ad conversions                                                            | indirect_amount                             |
+| TOTAL_AMOUNT                    | Total revenue attributed to the campaign                                                        | total_amount                                |
+| IMPRESSION_SHARE                | Impression share (percentage of impressions received)                                           | impression_share                            |
+| TOP_IMPRESSION_SHARE            | Share of impressions in top search positions                                                    | top_impression_share                        |
+| LOST_IMPRESSION_SHARE_BY_BUDGET | Impression loss percentage due to insufficient budget                                           | lost_impression_share_by_budget             |
+| LOST_IMPRESSION_SHARE_BY_AD_RANK| Impression loss percentage due to low ad relevance or bid                                       | lost_impression_share_by_ad_rank            |
+| ACOS_BENCHMARK                  | Benchmark ACOS compared to similar advertisers                                                  | acos_benchmark                              |
+| CREATION_DATE                   | Timestamp when the record was inserted into the Data Warehouse                                  | None                                        |
+| LAST_UPDATE                     | Timestamp of the last update in the Data Warehouse                                              | None                                        |
+
+
+### MELI_PADS_ITEM_METRICS_DAILY
+Possui as metricas dos itens das campanhas.     
+It is populated by the **MeliGetAdsCampaignProductsItemsMetrics** Lambda.       
+API Call: `https://api.mercadolibre.com/advertising/advertisers/5419/product_ads/items?limit=50&offset=0&date_from=2025-08-01&date_to=2025-08-30&metrics=clicks,prints,ctr,cost,cpc,acos,organic_units_quantity,organic_units_amount,organic_items_quantity,direct_items_quantity,indirect_items_quantity,advertising_items_quantity,cvr,roas,sov,direct_units_quantity,indirect_units_quantity,units_quantity,direct_amount,indirect_amount,total_amount&metrics_summary=true`
+
+| Column Name                     | Description                                                                                     | API Field                                      |
+|---------------------------------|-------------------------------------------------------------------------------------------------|------------------------------------------------|
+| DATE                            | Date of the metric record (daily granularity)                                                   | date                                           |
+| SITE_ID                         | Country/region code (e.g. MLB)                                                                  | From request context/URL                       |
+| ADVERTISER_ID                   | Identifier of the advertiser                                                                    | advertiser_id                                  |
+| CAMPAIGN_ID                     | Identifier of the campaign                                                                      | campaign_id                                    |
+| AD_GROUP_ID                     | Identifier of the ad group within the campaign                                                  | ad_group_id                                    |
+| ITEM_ID                         | Item ID of the advertised product                                                               | item_id                                        |
+| TITLE                           | Title of the product at the time of reporting                                                   | title                                          |
+| STATUS                          | Status of the item within the campaign (active, paused, etc.)                                   | status                                         |
+| PRICE                           | Current price of the item                                                                       | price                                          |
+| CHANNEL                         | Advertising channel type (e.g. search, display)                                                 | channel                                        |
+| LISTING_TYPE_ID                 | Listing type (e.g. gold_pro, gold_special)                                                      | listing_type_id                                |
+| DOMAIN_ID                       | Product domain or category grouping                                                             | domain_id                                      |
+| CLICKS                          | Number of ad clicks                                                                             | clicks                                         |
+| PRINTS                          | Number of impressions                                                                           | prints                                         |
+| CTR                             | Click-through rate (clicks ÷ prints)                                                            | ctr                                            |
+| COST                            | Total advertising cost                                                                          | cost                                           |
+| CPC                             | Average cost per click                                                                          | cpc                                            |
+| ACOS                            | Advertising cost of sales                                                                       | acos                                           |
+| DIRECT_AMOUNT                   | Revenue from direct ad conversions                                                              | direct_amount                                  |
+| INDIRECT_AMOUNT                 | Revenue from indirect ad conversions                                                            | indirect_amount                                |
+| TOTAL_AMOUNT                    | Total revenue attributed to the item                                                            | total_amount                                   |
+| DIRECT_UNITS_QUANTITY           | Units sold from direct ad interactions                                                          | direct_units_quantity                          |
+| INDIRECT_UNITS_QUANTITY         | Units sold through indirect ad influence                                                        | indirect_units_quantity                        |
+| UNITS_QUANTITY                  | Total units sold (direct + indirect + organic)                                                  | units_quantity                                 |
+| DIRECT_ITEMS_QUANTITY           | Number of unique items sold directly through ads                                                | direct_items_quantity                          |
+| INDIRECT_ITEMS_QUANTITY         | Number of unique items sold indirectly through ads                                              | indirect_items_quantity                        |
+| ADVERTISING_ITEMS_QUANTITY      | Total number of items attributed to advertising                                                 | advertising_items_quantity                     |
+| ORGANIC_UNITS_QUANTITY          | Number of organic units sold                                                                    | organic_units_quantity                         |
+| ORGANIC_UNITS_AMOUNT            | Total amount from organic sales                                                                 | organic_units_amount                           |
+| ORGANIC_ITEMS_QUANTITY          | Number of unique items sold organically                                                         | organic_items_quantity                         |
+| CVR                             | Conversion rate (orders ÷ clicks)                                                               | cvr                                            |
+| ROAS                            | Return on ad spend (revenue ÷ cost)                                                             | roas                                           |
+| SOV                             | Share of voice (visibility share vs competitors)                                                | sov                                            |
+| CREATION_DATE                   | Timestamp when the record was inserted into the Data Warehouse                                  | None                                           |
+| LAST_UPDATE                     | Timestamp of the last update in the Data Warehouse                                              | None                                           |
+
+### FACT_CLAIMS
+Contains claims (disputes) opened in Mercado Livre, including resolution details and related order references.
+| Column Name                 | Description                                                                                   | API Field                                      |
+|----------------------------|-----------------------------------------------------------------------------------------------|------------------------------------------------|
+| CLAIM_ID                   | Unique ID of the claim                                                                        | id                                             |
+| RESOURCE                   | Type of resource associated with the claim (e.g. order)                                      | resource                                       |
+| RESOURCE_ID                | ID of the related resource (links to order ID)                                               | resource_id                                    |
+| STATUS                     | Current status of the claim (e.g. closed, open)                                              | status                                         |
+| TYPE                       | Claim type (e.g. mediations, cancellations)                                                  | type                                           |
+| STAGE                      | Current stage of the claim process (e.g. dispute, chargeback)                                | stage                                          |
+| PARENT_ID                  | Parent claim ID, if applicable                                                               | parent_id                                      |
+| REASON_ID                  | Code identifying the reason for the claim                                                    | reason.id or reason_id                         |
+| FULFILLED                  | Indicates whether the order associated with the claim was fulfilled                          | derived field                                  |
+| QUANTITY_TYPE              | Type of quantity associated with the claim (e.g. total)                                      | quantity_type                                  |
+| SITE_ID                    | Country/region code where the claim was created                                              | site_id                                        |
+| RESOLUTION_REASON          | Resolution reason provided for the claim                                                     | resolution.reason                              |
+| RESOLUTION_DATE_CREATED    | Date when the claim resolution process started                                               | resolution.date_created                        |
+| RESOLUTION_CLOSED_BY       | Entity that closed the claim (e.g. mediator, seller)                                         | resolution.closed_by                           |
+| RESOLUTION_APPLIED_COVERAGE| Indicates whether coverage (e.g. Buyer Protection Program) was applied                       | resolution.applied_coverage                    |
+| CLAIM_DATE_CREATED         | Date when the claim was created                                                              | date_created                                   |
+| CLAIM_LAST_UPDATED         | Date of the last update on the claim                                                         | last_updated                                   |
+| CREATED_AT                 | Timestamp when the record was inserted into the Data Warehouse                               | None                                           |
+| UPDATED_AT                 | Timestamp of the last update in the Data Warehouse                                           | None                                           |
