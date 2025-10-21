@@ -50,7 +50,8 @@ API DSP DOCS: https://developers.mercadolivre.com.br/pt_br/display-ads
 
 
 ### MELI_ITEMS
-Cadastro dos itens em anuncios. 
+Registration of items in listings.    
+It is populated by the **MeliGetItems** Lambda.   
 API Call:   
 `https://api.mercadolibre.com/items?ids=<item id 1, item id 2>&attributes=site_id,id,title,seller_id,category_id,price,status,pictures,attributes,family_id,user_product_id,inventory_id,initial_quantity,available_quantity,sold_quantity,date_created,last_updated,shipping.logistic_type`    
 API DOC: https://developers.mercadolivre.com.br/pt_br/itens-e-buscas
@@ -75,3 +76,48 @@ API DOC: https://developers.mercadolivre.com.br/pt_br/itens-e-buscas
 | SHIPPING_LOGISTIC_TYPE    | Shipping logistics type used (e.g. Mercado Envios, Fulfillment, xd_drop_off)                                 | `shipping.logistic_type`               |
 | ITEM_DATE_CREATED         | Date when the listing was created                                                                            | body.date_created                      |
 | ITEM_LAST_UPDATED         | Date of the last update to the listing                                                                       | body.last_updated                      |
+
+
+### FACT_ORDERS
+Contains sales orders.      
+It is populated by the **MeliGetOrders** Lambda.        
+API Call: `https://api.mercadolibre.com/orders/search?seller=<Seller_id>&order.date_created.from=2025-07-02T00:00:00.000-04:00&order.date_created.to=2025-07-02T23:59:59.000-04:00&offset=0`        
+API DOC: https://developers.mercadolivre.com.br/pt_br/gerenciamento-de-vendas 
+| Column Name     | Description                                                                 | API Field            |
+|-----------------|-----------------------------------------------------------------------------|----------------------|
+| ORDER_ID        | Unique order ID on Mercado Livre                                            | id                   |
+| SITE_ID         | Country/region code where the order was created                             | payments.site_id     |
+| SELLER_ID       | Unique identifier of the seller                                             | seller.id            |
+| BUYER_ID        | Unique identifier of the buyer                                              | buyer.id             |
+| STATUS          | Current status of the order (paid, cancelled, shipped, etc.)                | status               |
+| DATE_CREATED    | Date and time when the order was created                                    | date_created         |
+| DATE_CLOSED     | Date when the order was completed or closed                                 | date_closed          |
+| LAST_UPDATED    | Last update timestamp of the order                                          | last_updated         |
+| TOTAL_AMOUNT    | Total gross amount of the order                                             | total_amount         |
+| PAID_AMOUNT     | Net amount effectively paid by the buyer                                    | paid_amount          |
+| CURRENCY_ID     | Currency used in the order (e.g. BRL, USD)                                  | currency_id          |
+| FULFILLED       | Indicates whether the order was handled by fulfillment (Full) logistics.    | fulfilled            |
+| SHIPPING_ID     | Shipping ID associated with the order                                       | shipping.id          |
+| SHIPPING_COST   | Cost of shipping charged                                                    | total_shipping.cost  |
+| CREATED_AT      | Timestamp when the record was inserted into the Data Warehouse              | None                 |
+| UPDATED_AT      | Timestamp when the record was last updated in the Data Warehouse            | None                 |
+
+### FACT_ORDER_ITEMS
+Contains the items of the sales orders.     
+It is populated by the **MeliGetOrders** Lambda.
+API Call: `https://api.mercadolibre.com/orders/search?seller=<Seller_id>&order.date_created.from=2025-07-02T00:00:00.000-04:00&order.date_created.to=2025-07-02T23:59:59.000-04:00&offset=0`        
+API DOC: https://developers.mercadolivre.com.br/pt_br/gerenciamento-de-vendas 
+| Column Name       | Description                                                                 | API Field                               |
+|-------------------|-----------------------------------------------------------------------------|-----------------------------------------|
+| ORDER_ID          | Unique order ID linked to FACT_ORDERS                                       | id                                      |
+| ITEM_ID           | Item ID of the product in the order (listing ID on Mercado Livre)           | order_items.item.id                     |
+| TITLE             | Product title at the time of purchase                                       | order_items.item.title                  |
+| CATEGORY_ID       | Product classification in the Mercado Livre catalog (Electronics, Mobile Phones, etc.) | order_items.item.category_id |
+| SELLER_SKU        | Seller-defined SKU for the product                                          | order_items.seller_sku                  |
+| ITEM_CONDITION    | Condition of the product (new or used)                                      | order_items.item.condition              |
+| QUANTITY          | Quantity purchased                                                          | order_items.quantity                    |
+| UNIT_PRICE        | Unit price effectively paid                                                 | order_items.unit_price                  |
+| FULL_UNIT_PRICE   | Full unit price before discounts                                            | order_items.full_unit_price             |
+| CURRENCY_ID       | Currency used in the order (e.g. BRL, USD)                                  | order_items.currency_id                 |
+| CREATED_AT        | Timestamp when the record was inserted into the Data Warehouse              | None                                    |
+| UPDATED_AT        | Timestamp when the record was last updated in the Data Warehouse            | None                                    |
