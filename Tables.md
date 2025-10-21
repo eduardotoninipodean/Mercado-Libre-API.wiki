@@ -54,24 +54,24 @@ Cadastro dos itens em anuncios.
 API Call:   
 `https://api.mercadolibre.com/items?ids=<item id 1, item id 2>&attributes=site_id,id,title,seller_id,category_id,price,status,pictures,attributes,family_id,user_product_id,inventory_id,initial_quantity,available_quantity,sold_quantity,date_created,last_updated,shipping.logistic_type`    
 API DOC: https://developers.mercadolivre.com.br/pt_br/itens-e-buscas
-| Column Name               | Description | API Field |
-|---------------------------|-------------|-----------|
-| ID                        | id do item  no mercado livre| body.id |
-| UNIVERSAL_CODE            | codigo de identificação universal do item | `attributes.value_name` quando `attributes.id in (GTIN,EAN,UPC)`|
-| FAMILY_ID                 |  | body.family_id |
-| USER_PRODUCT_ID           |  produto físico que um vendedor possui e oferta através da plataforma | body.user_product_id |
-| INVENTORY_ID              | | body.inventory_id |
-| TITLE                     | | body.title |
-| STATUS                    | | body.status |
-| SITE_ID                   | | body.site_id |
-| SELLER_ID                 | | body.seller_id |
-| CATEGORY_ID               | | body.category_id |
-| BRAND                     | | `attributes.value_name` quando `attributes.id = BRAND`|
-| PRICE                     | | body.price |
-| IMAGE_COUNT               | | count de `body.pictures` |
-| INITIAL_QUANTITY          | | body.initial_quantity |
-| AVAILABLE_QUANTITY        | São as unidades disponíveis dentro de cada anúncio | available_quantity |
-| SOLD_QUANTITY             | | body.sold_quantity |
-| SHIPPING_LOGISTIC_TYPE    | | `shipping.logistic_type` |
-| ITEM_DATE_CREATED         | | body.date_created |
-| ITEM_LAST_UPDATED         | | body.last_updated |
+| Column Name               | Description                                                                                                  | API Field                             |
+|---------------------------|--------------------------------------------------------------------------------------------------------------|----------------------------------------|
+| ID                        | Item ID on Mercado Livre                                                                                     | body.id                                |
+| UNIVERSAL_CODE            | Universal product identification code                                                                        | `attributes.value_name` when `attributes.id` in (GTIN, EAN, UPC) |
+| FAMILY_ID                 | Identifier used to group all variations of the same product (such as color, size, or model)                  | body.family_id                         |
+| USER_PRODUCT_ID           | Internal product identifier defined by the seller                                                            | body.user_product_id                   |
+| INVENTORY_ID              | Stock item identifier used for centralized inventory control on Mercado Livre                                | body.inventory_id                      |
+| TITLE                     | Product title in the listing                                                                                 | body.title                             |
+| STATUS                    | Current status of the listing on Mercado Livre                                                               | body.status                            |
+| SITE_ID                   | Country/region code where the item is listed on Mercado Livre                                                | body.site_id                           |
+| SELLER_ID                 | Unique identifier of the seller                                                                              | body.seller_id                         |
+| CATEGORY_ID               | Product classification in the Mercado Livre catalog (Electronics, Mobile Phones, etc.)                       | body.category_id                       |
+| BRAND                     | Product brand                                                                                                | `attributes.value_name` when `attributes.id = BRAND` |
+| PRICE                     | Listing price of the item                                                                                    | body.price                             |
+| IMAGE_COUNT               | Number of images in the listing                                                                              | count of `body.pictures`               |
+| INITIAL_QUANTITY          | Initial quantity available at the time of publication                                                        | body.initial_quantity                  |
+| AVAILABLE_QUANTITY        | Current quantity available for sale                                                                          | body.available_quantity                |
+| SOLD_QUANTITY             | Total number of units sold                                                                                   | body.sold_quantity                     |
+| SHIPPING_LOGISTIC_TYPE    | Shipping logistics type used (e.g. Mercado Envios, Fulfillment, xd_drop_off)                                 | `shipping.logistic_type`               |
+| ITEM_DATE_CREATED         | Date when the listing was created                                                                            | body.date_created                      |
+| ITEM_LAST_UPDATED         | Date of the last update to the listing                                                                       | body.last_updated                      |
