@@ -3,7 +3,7 @@
 This table contains all Mercado Libre clients.  
 It is populated by the **MeliNewClient** Lambda.    
 It is queried by the **MeliStartWorkflow** Lambda process to start the individual workflow for each client.     
-API CALL: `https://api.mercadolibre.com/users/me`    
+API Call: `https://api.mercadolibre.com/users/me`    
 API Doc: https://developers.mercadolivre.com.br/pt_br/consulta-de-usuarios
 
 | Column Name     | Description                                                                     | API Field |
@@ -54,7 +54,7 @@ Registration of items in listings.
 It is populated by the **MeliGetItems** Lambda.     
 API Call:   
 `https://api.mercadolibre.com/items?ids=<item id 1, item id 2>&attributes=site_id,id,title,seller_id,category_id,price,status,pictures,attributes,family_id,user_product_id,inventory_id,initial_quantity,available_quantity,sold_quantity,date_created,last_updated,shipping.logistic_type`    
-API DOC: https://developers.mercadolivre.com.br/pt_br/itens-e-buscas
+API Doc: https://developers.mercadolivre.com.br/pt_br/itens-e-buscas
 | Column Name               | Description                                                                                                  | API Field                             |
 |---------------------------|--------------------------------------------------------------------------------------------------------------|----------------------------------------|
 | ID                        | Item ID on Mercado Livre                                                                                     | body.id                                |
@@ -80,9 +80,10 @@ API DOC: https://developers.mercadolivre.com.br/pt_br/itens-e-buscas
 
 ### FACT_ORDERS
 Contains sales orders.      
-It is populated by the **MeliGetOrders** Lambda.        
+It is populated by the **MeliGetOrders** Lambda.    
+It is queried by the **MeliGetOrderShipments** Lambda process to get the SHIPPING_ID.         
 API Call: `https://api.mercadolibre.com/orders/search?seller=<Seller_id>&order.date_created.from=2025-07-02T00:00:00.000-04:00&order.date_created.to=2025-07-02T23:59:59.000-04:00&offset=0`        
-API DOC: https://developers.mercadolivre.com.br/pt_br/gerenciamento-de-vendas 
+API Doc: https://developers.mercadolivre.com.br/pt_br/gerenciamento-de-vendas 
 | Column Name     | Description                                                                 | API Field            |
 |-----------------|-----------------------------------------------------------------------------|----------------------|
 | ORDER_ID        | Unique order ID on Mercado Livre                                            | id                   |
@@ -105,9 +106,9 @@ API DOC: https://developers.mercadolivre.com.br/pt_br/gerenciamento-de-vendas
 
 ### FACT_ORDER_ITEMS
 Contains the items of the sales orders.     
-It is populated by the **MeliGetOrders** Lambda.
+It is populated by the **MeliGetOrders** Lambda.        
 API Call: `https://api.mercadolibre.com/orders/search?seller=<Seller_id>&order.date_created.from=2025-07-02T00:00:00.000-04:00&order.date_created.to=2025-07-02T23:59:59.000-04:00&offset=0`        
-API DOC: https://developers.mercadolivre.com.br/pt_br/gerenciamento-de-vendas 
+API Doc: https://developers.mercadolivre.com.br/pt_br/gerenciamento-de-vendas 
 | Column Name       | Description                                                                 | API Field                               |
 |-------------------|-----------------------------------------------------------------------------|-----------------------------------------|
 | ORDER_ID          | Unique order ID linked to FACT_ORDERS                                       | id                                      |
@@ -126,8 +127,8 @@ API DOC: https://developers.mercadolivre.com.br/pt_br/gerenciamento-de-vendas
 
 ### MELI_PADS_CAMPAIGNS
 Contains product campaigns (PADS).      
-It is populated by the **MeliGetAdsCampaignProducts** Lambda.
-API Call: `https://api.mercadolibre.com/advertising/MLB/advertisers/<ADVERTISER_ID>/product_ads/campaigns/search?limit=5&offset=0&date_from=2025-08-01&date_to=2025-10-21`
+It is populated by the **MeliGetAdsCampaignProducts** Lambda.       
+API Call: `https://api.mercadolibre.com/advertising/MLB/advertisers/<ADVERTISER_ID>/product_ads/campaigns/search?limit=5&offset=0&date_from=2025-08-01&date_to=2025-10-21`      
 API Doc: https://developers.mercadolivre.com.br/pt_br/product-ads-leitura
 
 | Column Name               | Description                                                                                   | API Field                     |
@@ -150,11 +151,10 @@ API Doc: https://developers.mercadolivre.com.br/pt_br/product-ads-leitura
 | LAST_UPDATE               | Timestamp of the last update in the Data Warehouse                                            | None                           |
 
 ### MELI_PADS_METRICS_DAILY
-Possui as metricas diarias das campanhas da tabela MELI_PADS_CAMPAIGNS.
-It is populated by the **MeliGetAdsCampaignProductsMetrics** Lambda.
-API Call: `https://api.mercadolibre.com/advertising/MLB/advertisers/<ADVERTISER_ID>/product_ads/campaigns/search?limit=5&offset=0&date_from=2025-08-01&date_to=2025-10-21&&metrics=clicks,prints,ctr,cost,cpc,acos,organic_units_quantity,organic_units_amount,organic_items_quantity,direct_items_quantity,indirect_items_quantity,advertising_items_quantity,cvr,roas,sov,direct_units_quantity,indirect_units_quantity,units_quantity,direct_amount,indirect_amount,total_amount,impression_share,top_impression_share,lost_impression_share_by_budget,lost_impression_share_by_ad_rank,acos_benchmark`
+Contains the daily metrics of the campaigns from the MELI_PADS_CAMPAIGNS table.     
+It is populated by the **MeliGetAdsCampaignProductsMetrics** Lambda.        
+API Call: `https://api.mercadolibre.com/advertising/MLB/advertisers/<ADVERTISER_ID>/product_ads/campaigns/search?limit=5&offset=0&date_from=2025-08-01&date_to=2025-10-21&&metrics=clicks,prints,ctr,cost,cpc,acos,organic_units_quantity,organic_units_amount,organic_items_quantity,direct_items_quantity,indirect_items_quantity,advertising_items_quantity,cvr,roas,sov,direct_units_quantity,indirect_units_quantity,units_quantity,direct_amount,indirect_amount,total_amount,impression_share,top_impression_share,lost_impression_share_by_budget,lost_impression_share_by_ad_rank,acos_benchmark`      
 API Doc: https://developers.mercadolivre.com.br/pt_br/product-ads-leitura
-
 
 | Column Name                     | Description                                                                                     | API Field                                   |
 |---------------------------------|-------------------------------------------------------------------------------------------------|---------------------------------------------|
@@ -193,9 +193,10 @@ API Doc: https://developers.mercadolivre.com.br/pt_br/product-ads-leitura
 
 
 ### MELI_PADS_ITEM_METRICS_DAILY
-Possui as metricas dos itens das campanhas.     
+Contains the item metrics of the campaigns from the MELI_PADS_METRICS_DAILY table.      
 It is populated by the **MeliGetAdsCampaignProductsItemsMetrics** Lambda.       
-API Call: `https://api.mercadolibre.com/advertising/advertisers/5419/product_ads/items?limit=50&offset=0&date_from=2025-08-01&date_to=2025-08-30&metrics=clicks,prints,ctr,cost,cpc,acos,organic_units_quantity,organic_units_amount,organic_items_quantity,direct_items_quantity,indirect_items_quantity,advertising_items_quantity,cvr,roas,sov,direct_units_quantity,indirect_units_quantity,units_quantity,direct_amount,indirect_amount,total_amount&metrics_summary=true`
+API Call: `https://api.mercadolibre.com/advertising/advertisers/5419/product_ads/items?limit=50&offset=0&date_from=2025-08-01&date_to=2025-08-30&metrics=clicks,prints,ctr,cost,cpc,acos,organic_units_quantity,organic_units_amount,organic_items_quantity,direct_items_quantity,indirect_items_quantity,advertising_items_quantity,cvr,roas,sov,direct_units_quantity,indirect_units_quantity,units_quantity,direct_amount,indirect_amount,total_amount&metrics_summary=true`     
+API Doc: https://developers.mercadolivre.com.br/pt_br/product-ads-leitura
 
 | Column Name                     | Description                                                                                     | API Field                                      |
 |---------------------------------|-------------------------------------------------------------------------------------------------|------------------------------------------------|
@@ -236,14 +237,17 @@ API Call: `https://api.mercadolibre.com/advertising/advertisers/5419/product_ads
 | LAST_UPDATE                     | Timestamp of the last update in the Data Warehouse                                              | None                                           |
 
 ### FACT_CLAIMS
-Contains claims (disputes) opened in Mercado Livre, including resolution details and related order references.
-| Column Name                 | Description                                                                                   | API Field                                      |
+Contains claims (disputes) opened in Mercado Livre, including resolution details and related order references. Contain the Returns.     
+It is populated by the **MeliGetClaims** Lambda.       
+API Call: `https://api.mercadolibre.com/post-purchase/v1/claims/search?site_id=<SITE_ID>&range=last_updated:after:2024-09-18T00:00:00.000-04:00,before:2025-09-18T23:59:59.000-04:00&sort:des`        
+API Doc: https://developers.mercadolibre.com.ar/en_us/working-with-claims
+| Column Name                | Description                                                                                   | API Field                                      |
 |----------------------------|-----------------------------------------------------------------------------------------------|------------------------------------------------|
 | CLAIM_ID                   | Unique ID of the claim                                                                        | id                                             |
 | RESOURCE                   | Type of resource associated with the claim (e.g. order)                                      | resource                                       |
 | RESOURCE_ID                | ID of the related resource (links to order ID)                                               | resource_id                                    |
 | STATUS                     | Current status of the claim (e.g. closed, open)                                              | status                                         |
-| TYPE                       | Claim type (e.g. mediations, cancellations)                                                  | type                                           |
+| TYPE                       | Claim type (e.g. mediations, cancellations, returns)                                         | type                                           |
 | STAGE                      | Current stage of the claim process (e.g. dispute, chargeback)                                | stage                                          |
 | PARENT_ID                  | Parent claim ID, if applicable                                                               | parent_id                                      |
 | REASON_ID                  | Code identifying the reason for the claim                                                    | reason.id or reason_id                         |
@@ -258,3 +262,39 @@ Contains claims (disputes) opened in Mercado Livre, including resolution details
 | CLAIM_LAST_UPDATED         | Date of the last update on the claim                                                         | last_updated                                   |
 | CREATED_AT                 | Timestamp when the record was inserted into the Data Warehouse                               | None                                           |
 | UPDATED_AT                 | Timestamp of the last update in the Data Warehouse                                           | None                                           |
+
+### FACT_SHIPMENTS
+Contains shipping data from Mercado Livre, including shipment status history and logistics details.     
+It is populated by the **MeliGetOrderShipments** Lambda.       
+Api Call: `https://api.mercadolibre.com/shipments/<SHIPPING_ID>`
+API Doc: https://developers.mercadolibre.com.ar/en_us/mercadoenvios-1
+
+| Column Name                          | Description                                                                                     | API Field                                         |
+|--------------------------------------|-------------------------------------------------------------------------------------------------|--------------------------------------------------|
+| SHIPMENT_ID                          | Unique identifier of the shipment                                                              | id                                               |
+| ORDER_ID                             | Associated order ID                                                                             | order_id                                         |
+| SERVICE_ID                           | Shipping service identifier used for the shipment                                              | service_id                                       |
+| SENDER_ID                            | ID of the sender (usually the seller)                                                          | sender.id                                        |
+| RECEIVER_ID                          | ID of the receiver (buyer)                                                                     | receiver.id                                      |
+| SITE_ID                              | Country/region code where the shipment was created                                             | site_id                                          |
+| STATUS                               | Current status of the shipment (e.g. shipped, delivered, returned)                             | status                                           |
+| LOGISTIC_TYPE                        | Type of logistics used (e.g. drop_off, xd_drop_off, cross_docking, fulfillment)               | logistic_type                                    |
+| SUBSTATUS                            | Additional details of the shipment status                                                      | substatus                                        |
+| TYPE                                 | Shipment type (e.g. default, self_service)                                                     | type                                             |
+| MODE                                 | Shipping mode used (e.g. me1, me2 for Mercado Envios)                                         | mode                                             |
+| TRACKING_METHOD                      | Tracking provider or method used for shipment tracking                                        | tracking_method                                  |
+| TRACKING_NUMBER                      | Tracking number associated with the shipment                                                   | tracking_number                                  |
+| ORDER_COST                           | Shipping cost paid by the buyer                                                                | order_cost                                       |
+| BASE_COST                            | Base shipping cost before adjustments                                                          | base_cost                                        |
+| STATUS_HIST_DATE_SHIPPED             | Date the shipment was marked as shipped                                                        | status_history.date_shipped                      |
+| STATUS_HIST_DATE_RETURNED            | Date the shipment was marked as returned                                                       | status_history.date_returned                     |
+| STATUS_HIST_DATE_DELIVERED           | Date the shipment was marked as delivered                                                      | status_history.date_delivered                    |
+| STATUS_HIST_DATE_FIRST_VISIT         | Date of the first delivery attempt                                                             | status_history.date_first_visit                  |
+| STATUS_HIST_DATE_NOT_DELIVERED       | Date when the delivery attempt failed                                                          | status_history.date_not_delivered                |
+| STATUS_HIST_DATE_CANCELLED           | Date the shipment was cancelled                                                                | status_history.date_cancelled                    |
+| STATUS_HIST_DATE_HANDLING            | Date when the shipment entered handling phase                                                  | status_history.date_handling                     |
+| STATUS_HIST_DATE_READY_TO_SHIP       | Date when the shipment was ready to be shipped                                                 | status_history.date_ready_to_ship                |
+| SHIPMENT_LAST_UPDATED                | Last time the shipment information was updated                                                 | last_updated                                     |
+| SHIPMENT_DATE_CREATED                | Date the shipment record was created                                                           | date_created                                     |
+| CREATED_AT                           | Timestamp when the record was inserted into the Data Warehouse                                 | DW metadata                                      |
+| UPDATED_AT                           | Timestamp of the last update in the Data Warehouse                                             | DW metadata                                      |
