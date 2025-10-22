@@ -266,7 +266,7 @@ API Doc: https://developers.mercadolibre.com.ar/en_us/working-with-claims
 ### FACT_SHIPMENTS
 Contains shipping data from Mercado Livre, including shipment status history and logistics details.     
 It is populated by the **MeliGetOrderShipments** Lambda.       
-Api Call: `https://api.mercadolibre.com/shipments/<SHIPPING_ID>`
+Api Call: `https://api.mercadolibre.com/shipments/<SHIPPING_ID>`        
 API Doc: https://developers.mercadolibre.com.ar/en_us/mercadoenvios-1
 
 | Column Name                          | Description                                                                                     | API Field                                         |
